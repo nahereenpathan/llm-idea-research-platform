@@ -45,10 +45,6 @@ export default function Dashboard() {
       {/* Welcome Banner */}
       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-navy-900 to-slate-900 border border-slate-800 p-6 md:p-8">
         <div className="relative z-10 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-medium mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse"></span>
-            IdeaLens Innovation Intelligence
-          </div>
           <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
             Research, Evaluate, and Validate Your Next Big Idea
           </h1>

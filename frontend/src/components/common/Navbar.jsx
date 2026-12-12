@@ -25,7 +25,7 @@ export default function Navbar() {
             </div>
             <div>
               <span className="font-bold text-lg tracking-tight text-white flex items-center gap-1.5">
-                IdeaLens <span className="text-xs px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 font-medium">AI Platform</span>
+                IdeaLens
               </span>
             </div>
           </Link>
