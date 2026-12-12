@@ -29,6 +29,17 @@ class Settings(BaseSettings):
     # API Security & Body Limits
     MAX_REQUEST_SIZE_BYTES: int = 10 * 1024 * 1024  # 10MB max request body
 
+    @field_validator("DATABASE_URL", mode="before")
+    @classmethod
+    def use_psycopg2_driver(cls, v: str) -> str:
+        # SQLAlchemy 2.1 maps a bare postgresql:// URL to psycopg 3; this project ships psycopg2
+        if isinstance(v, str):
+            v = v.strip()
+            for prefix in ("postgresql://", "postgres://"):
+                if v.startswith(prefix):
+                    return "postgresql+psycopg2://" + v[len(prefix):]
+        return v
+
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod
     def assemble_cors_origins(cls, v: Union[str, List[str]]) -> List[str]:
